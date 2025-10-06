@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS flight
+(
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    code        VARCHAR(255) NOT NULL,
+    origin      VARCHAR(255) NOT NULL,
+    destination VARCHAR(255) NOT NULL,
+    status      VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS PASSENGER
+(
+    id     BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name   VARCHAR(255) NOT NULL,
+    email  VARCHAR(255) NOT NULL,
+    phone  VARCHAR(50)
+);
+
+
+CREATE TABLE PASSENGER_FLIGHTS (
+  passenger_id BIGINT NOT NULL,
+  flights_id BIGINT NOT NULL,
+  PRIMARY KEY (passenger_id, flights_id),
+  FOREIGN KEY (passenger_id) REFERENCES PASSENGER(id),
+  FOREIGN KEY (flights_id) REFERENCES FLIGHT(id)
+);
