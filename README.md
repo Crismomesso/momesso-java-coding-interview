@@ -36,3 +36,19 @@ eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiLCJST0xFX0FETUlOIl0sInN1YiI6InN
 ## Notes
 
 Use '/api/token' only for local testing. In production, integrate with an identity provider and manage secrets securely.
+
+## Api Calls
+
+# Create a passenger
+curl -X POST http://localhost:8080/passanger \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiLCJST0xFX0FETUlOIl0sInN1YiI6InN3YWdnZXItdXNlciIsImlhdCI6MTc1OTc4MzEzMCwiZXhwIjoxNzU5ODY5NTMwfQ.wg8bwFp6xdi91ojlmjP2fdWFID-Hacd_Slbpyt0UCnQ" \
+  -d '{"name": "John Doe", "email": "john.doe@email.com", "phone": "123456789"}'
+
+# Assign a flight to a passenger
+curl -X POST http://localhost:8080/passanger/1/flight/1 \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiLCJST0xFX0FETUlOIl0sInN1YiI6InN3YWdnZXItdXNlciIsImlhdCI6MTc1OTc4MzEzMCwiZXhwIjoxNzU5ODY5NTMwfQ.wg8bwFp6xdi91ojlmjP2fdWFID-Hacd_Slbpyt0UCnQ"
+
+# Get flights for a passenger
+curl -X GET http://localhost:8080/passanger/1/flights \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlcyI6WyJST0xFX1VTRVIiLCJST0xFX0FETUlOIl0sInN1YiI6InN3YWdnZXItdXNlciIsImlhdCI6MTc1OTc4MzEzMCwiZXhwIjoxNzU5ODY5NTMwfQ.wg8bwFp6xdi91ojlmjP2fdWFID-Hacd_Slbpyt0UCnQ"
